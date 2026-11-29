@@ -1,0 +1,23 @@
+{
+  "intercepto": 123.097,
+  "coeficientes": {
+    "accommodates": 19.5377,
+    "bedrooms": -4.3167,
+    "bathrooms": 28.763,
+    "beds": 0.5403,
+    "number_of_reviews": -0.1695,
+    "minimum_nights": -2.2049,
+    "room_type_Hotel room": -15.8363,
+    "room_type_Private room": 2.803,
+    "room_type_Shared room": -107.6373,
+    "neighbourhood_cleansed_Boulder City": -10.94,
+    "neighbourhood_cleansed_City of Henderson": -38.28,
+    "neighbourhood_cleansed_City of Las Vegas": -60.6952,
+    "neighbourhood_cleansed_City of Mesquite": 22.4665,
+    "neighbourhood_cleansed_City of North Las Vegas": -45.2315,
+    "neighbourhood_cleansed_Nellis AFB": -67.6476,
+    "license_status_Exempt": 15.4744,
+    "license_status_License number": 62.9099
+  },
+  "nota": "Regresión lineal múltiple del Tec (MAE $86.54, R2 0.414). Precio = intercepto + suma(coef * valor). Categorías de referencia: Entire home/apt, Unincorporated Areas, Not reported."
+}

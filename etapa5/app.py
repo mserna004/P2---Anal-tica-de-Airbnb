@@ -82,6 +82,8 @@ def precio_sugerido(zona, alojamiento, huespedes, habitaciones, banos, licencia)
 # ------------------------------------------------------------
 MODELO = tf.keras.models.load_model(os.path.join(CARPETA, "modelo_recomendable.keras"))
 CONFIG = json.load(open(os.path.join(CARPETA, "config_modelo.json")))  # columnas y cuáles llevan log
+COLUMNAS = CONFIG.get("variables", CONFIG.get("columnas"))  # lista de variables, en orden
+COLUMNAS_LOG = CONFIG.get("variables_log", CONFIG.get("log"))  # variables que llevan logaritmo
 
 # Lo que el formulario no pregunta se llena con valores típicos de los datos
 VALORES_FIJOS = {"hosts_time_as_host_years": 5, "host_is_superhost": 0, "host_has_profile_pic": 1,
@@ -111,13 +113,13 @@ def preparar_datos(zona, alojamiento, propiedad, huespedes, habitaciones, banos,
                  "licencia_desconocida": int(licencia == "Not reported")})
     for c in COMODIDADES:                                   # comodidades: 1 si la marcó
         fila[c] = int(c in comodidades)
-    for c in CONFIG["columnas"]:                            # zona y tipos: 1 solo en la elegida
+    for c in COLUMNAS:                            # zona y tipos: 1 solo en la elegida
         if c.startswith(("room_type_", "property_type_", "neighbourhood_cleansed_")):
             fila[c] = int(c in (f"room_type_{alojamiento}", f"property_type_{propiedad}",
                                 f"neighbourhood_cleansed_{zona}"))
-    for c in CONFIG["log"]:                                 # mismo logaritmo que en la Etapa 4b
+    for c in COLUMNAS_LOG:                                 # mismo logaritmo que en la Etapa 4b
         fila[c] = np.log1p(fila[c])
-    return pd.DataFrame([fila])[CONFIG["columnas"]].astype("float32")
+    return pd.DataFrame([fila])[COLUMNAS].astype("float32")
 
 
 # ------------------------------------------------------------
